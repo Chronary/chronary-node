@@ -348,8 +348,8 @@ function sleep(ms: number): Promise<void> {
  * is missing or unparseable — callers can still reach the raw header strings
  * via `response.headers`.
  *
- * `RateLimit` value example: `"quota";r=985477;t=187200`
- * `RateLimit-Policy` value example: `"quota";q=1000000;w=2592000;pk=org_abc`
+ * `RateLimit` value example: `"quota";r=785477;t=187200`
+ * `RateLimit-Policy` value example: `"quota";q=800000;w=2592000;pk=org_abc`
  */
 function parseQuotaSnapshot(headers: Headers): QuotaSnapshot | undefined {
   const rateLimit = headers.get('ratelimit');

@@ -2,7 +2,11 @@
 
 All notable changes to `@chronary/sdk` will be documented in this file starting with the soft-launch release.
 
-## 0.14.1 — unreleased
+## 0.14.2 — unreleased
+
+- **Docs: plan-limit text updated for the resized plans (#3168).** The README now links to the live limits table at <https://docs.chronary.ai/resources/rate-limits/> instead of a hand-typed copy, and the JSDoc comments that state a plan cap now give the new numbers (recurring series Pro 1,000; booking pages Free 1, Developer 3, Pro 50; calendar connections Free 1, Developer 2, Pro 10). No code change (#3190).
+
+## 0.14.1 — 2026-11-27
 
 - **`agentAuth.signUp()` takes an optional `heard_about` (#2651).** Plain text: how you or your user found Chronary. The SDK cuts it to 200 characters before sending, so a long answer never fails the sign-up. The API keeps it for a new organization only and never returns it. Leaving it out changes nothing.
 - **Calendars that refuse double bookings (#595).** `Calendar` gains `prevent_overlaps` (`boolean`), and `CreateCalendarParams` and `UpdateCalendarParams` take an optional `prevent_overlaps`. With it on, the calendar refuses any event that would overlap an active event on it with a 409 `conflict`. `ChronaryError` gains `code` (`string | undefined`, e.g. `'event_conflict'`, `'recurring_on_protected_calendar'`, `'calendar_has_overlaps'`, `'calendar_has_recurring_series'`) and `conflictingEventIds` (`string[]`, empty when the body has none), and `ApiErrorBody.error` declares the optional `code` and `conflicting_event_ids`.

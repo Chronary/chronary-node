@@ -22,7 +22,7 @@
  * or unlimited-plan responses.
  */
 export interface QuotaSnapshot {
-  /** Configured ceiling (e.g. `1_000_000` API calls/month). Parsed from `RateLimit-Policy`. */
+  /** Configured ceiling (e.g. `800_000` API calls/month). Parsed from `RateLimit-Policy`. */
   limit: number;
   /** Remaining quota in the current window. Parsed from `RateLimit`. */
   remaining: number;
